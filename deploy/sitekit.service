@@ -1,0 +1,27 @@
+# systemd unit: the site (gunicorn). Copy to /etc/systemd/system/sitekit.service,
+# adjust the user and the path, then: systemctl daemon-reload && systemctl enable --now sitekit
+[Unit]
+Description=Site Kit (gunicorn)
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+User=sitekit
+Group=sitekit
+WorkingDirectory=/srv/sitekit
+ExecStart=/srv/sitekit/.venv/bin/gunicorn config.wsgi \
+    --bind 127.0.0.1:8010 \
+    --workers 3 \
+    --timeout 300 \
+    --max-requests 1000 --max-requests-jitter 100 \
+    --access-logfile - --error-logfile -
+Restart=always
+RestartSec=3
+# The process cannot change the system outside the project folder.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

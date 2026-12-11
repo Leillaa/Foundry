@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{# The admin has one dark theme, like the team panel, so the light theme and its toggle are off. #}
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/admin-theme.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}" class="site-brand">
+    <span class="site-brand__mark" aria-hidden="true">{{ site_header|slice:":1"|upper }}</span>
+    <span class="site-brand__text"><span class="site-brand__name">{{ site_header }}</span><span class="site-brand__sub">admin</span></span>
+  </a>
+</div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

@@ -1,0 +1,40 @@
+/* 3D viewer and color picker: used by the shop and by the panel preview.
+   The viewer fills its parent: give the parent a size and position: relative. */
+.stage3d { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; transition: background .6s ease; }
+.stage3d--studio { background: radial-gradient(120% 90% at 50% 30%, #FFFFFF 0%, #EDEAE6 55%, #D9D4CE 100%); }
+.stage3d--sunset { background: radial-gradient(120% 90% at 25% 35%, #FFE1C2 0%, #F0B088 45%, #8E5A45 100%); }
+.stage3d--night { background: radial-gradient(120% 90% at 50% 25%, #2C2C38 0%, #16161C 55%, #0B0B0E 100%); }
+.stage3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.stage3d__canvas:active { cursor: grabbing; }
+.stage3d__status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; font-size: 14px; color: #55555C; pointer-events: none; }
+.stage3d--night .stage3d__status { color: rgba(255,255,255,.75); }
+.stage3d__hint { position: absolute; left: 50%; top: 14px; translate: -50% 0; padding: 6px 12px; border-radius: 999px; font-size: 12px; white-space: nowrap; color: #2A2A2F; background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: none; animation: sp-fade .5s ease .4s both; }
+.stage3d__bar { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none; }
+.stage3d__lights, .stage3d__tools { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20,20,22,.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.14); pointer-events: auto; }
+.stage3d__lights button, .stage3d__tools button { height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: rgba(255,255,255,.78); font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.stage3d__tools button { width: 32px; padding: 0; display: grid; place-items: center; }
+.stage3d__lights button:hover, .stage3d__tools button:hover { color: #FFFFFF; background: rgba(255,255,255,.1); }
+.stage3d__lights button.is-active { color: #141416; background: #FFFFFF; }
+@media (max-width: 600px) {
+  .stage3d__lights button { padding: 0 9px; font-size: 12px; }
+  .stage3d__hint { font-size: 11px; }
+}
+
+.colorpick { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; background: rgba(20,20,22,.04); border: 1px solid rgba(20,20,22,.08); }
+.colorpick__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.colorpick__title { font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.colorpick__mode { display: flex; padding: 3px; border-radius: 999px; background: rgba(20,20,22,.07); }
+.colorpick__mode button { height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: inherit; opacity: .7; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer; }
+.colorpick__mode button.is-active { opacity: 1; color: #FFFFFF; background: #141416; }
+.colorpick__row { display: flex; flex-direction: column; gap: 8px; }
+.colorpick__label { font-size: 14px; opacity: .75; }
+.colorpick__label b { font-weight: 700; }
+.cswatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.cswatch { position: relative; width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 0; cursor: pointer; background: var(--swatch); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), inset 0 -6px 10px rgba(0,0,0,.12); transition: transform .2s ease; }
+.cswatch:hover { transform: scale(1.1); }
+.cswatch.is-active { box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 0 0 2px #FFFFFF, 0 0 0 4px #141416; }
+.cswatch:focus-visible { outline: 2px solid #141416; outline-offset: 3px; }
+.cswatch--gloss { background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.65) 0 12%, transparent 30%), var(--swatch); }
+.cswatch--silk { background: linear-gradient(135deg, rgba(255,255,255,.55), transparent 45%, rgba(255,255,255,.25) 70%, transparent), var(--swatch); }
+.cswatch--metal { background: linear-gradient(160deg, rgba(255,255,255,.7), transparent 40%, rgba(0,0,0,.25) 70%, rgba(255,255,255,.35)), var(--swatch); }
+.cswatch--clear { background: linear-gradient(135deg, rgba(255,255,255,.5), transparent 60%), color-mix(in srgb, var(--swatch) 55%, transparent); }

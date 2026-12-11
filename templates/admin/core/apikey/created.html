@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block content %}{% get_current_language as LANGUAGE_CODE %}
+<div style="max-width: 760px">
+  {% if LANGUAGE_CODE == "ru" %}
+  <p>Ключ <b>{{ key.name }}</b> создан. Скопируйте его сейчас: <b>больше он нигде не показывается</b>, на сайте хранится только его отпечаток.</p>
+  <p><input type="text" readonly value="{{ raw_key }}" onclick="this.select()" style="width: 100%; font-family: monospace; font-size: 15px; padding: 10px"></p>
+  <p>Положите ключ в настройки своей программы (например, в переменную окружения <code>SITE_API_KEY</code>). Не отправляйте его в чаты и не храните в коде.</p>
+  <p>Запросы: <code>Authorization: Bearer &lt;ключ&gt;</code> на адрес <code>{{ site_url }}/api/v1/</code>. Описание — docs/API.md.</p>
+  <p><a class="button" href="{{ list_url }}">К списку ключей</a></p>
+  {% else %}
+  <p>The key <b>{{ key.name }}</b> is created. Copy it now: <b>it is not shown anywhere again</b>, the site keeps only its fingerprint.</p>
+  <p><input type="text" readonly value="{{ raw_key }}" onclick="this.select()" style="width: 100%; font-family: monospace; font-size: 15px; padding: 10px"></p>
+  <p>Put the key into your program's settings (for example, the <code>SITE_API_KEY</code> environment variable). Do not send it to chats or keep it in code.</p>
+  <p>Requests: <code>Authorization: Bearer &lt;key&gt;</code> to <code>{{ site_url }}/api/v1/</code>. Reference: docs/API.en.md.</p>
+  <p><a class="button" href="{{ list_url }}">Back to the keys</a></p>
+  {% endif %}
+</div>
+{% endblock %}

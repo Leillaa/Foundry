@@ -1,0 +1,11 @@
+# What is not copied to the server (rsync --exclude-from): secrets, environments, build caches.
+.git/
+.env
+.venv/
+__pycache__/
+*.pyc
+staticfiles/
+frontend/node_modules/
+.DS_Store
+.claude/
+/var/

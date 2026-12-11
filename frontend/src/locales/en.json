@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "title": "Site Kit",
+    "description": "A website with a shop, a team panel and an API.",
+    "notFound": "Page not found",
+    "pages": {
+      "shop": {
+        "title": "Shop",
+        "description": "Products with photos and 3D models."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Write to us: we will reply soon."
+      },
+      "account": {
+        "title": "Account",
+        "description": ""
+      }
+    }
+  },
+  "common": {
+    "close": "Close"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "contact": "Contact",
+    "account": "Account",
+    "signIn": "Sign in",
+    "panel": "Team panel",
+    "language": "Language",
+    "main": "Main menu",
+    "menu": "Menu"
+  },
+  "home": {
+    "eyebrow": "Starter page",
+    "lead": "Set the site name, tagline and description in the admin: Site settings. Replace this page with your own design.",
+    "toShop": "Open the shop",
+    "toContact": "Contact us",
+    "services": "Services",
+    "ask": "Ask about it",
+    "faq": "Questions"
+  },
+  "shop": {
+    "title": "Shop",
+    "categories": "Categories",
+    "all": "All",
+    "loadFailed": "Could not load the products. Check the connection.",
+    "empty": "No products here yet.",
+    "onRequest": "Price on request",
+    "addToCart": "Add to cart",
+    "added": "Added to the cart.",
+    "goToCart": "Open the cart",
+    "photo": "Photo {{n}}"
+  },
+  "viewer": {
+    "loading": "Loading the model…",
+    "error": "Could not load the 3D model.",
+    "hint": "Drag to rotate · scroll to zoom",
+    "hintTouch": "Swipe to rotate · pinch to zoom",
+    "light": "Lighting",
+    "lights": {
+      "studio": "Studio",
+      "sunset": "Sunset",
+      "night": "Night"
+    },
+    "pause": "Stop rotation",
+    "spin": "Rotate",
+    "reset": "Fit to view",
+    "colorTitle": "Color",
+    "color": "Color:",
+    "wholeItem": "Whole item:",
+    "mode": {
+      "single": "One color",
+      "split": "By parts"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "open_one": "Cart: {{count}} item",
+    "open_other": "Cart: {{count}} items",
+    "empty": "The cart is empty.",
+    "less": "Less",
+    "more": "More",
+    "remove": "Remove {{title}}",
+    "total": "Total",
+    "onRequestNote": "Some products are priced on request: we will tell you the price.",
+    "checkout": "Checkout",
+    "delivery": "Delivery",
+    "pickup": "Pickup",
+    "address": "Address",
+    "send": "Place the order",
+    "sent": "Thank you! The order is sent.",
+    "sentNumber": "Order #{{id}}. We will contact you soon.",
+    "sentText": "We will contact you soon."
+  },
+  "form": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "comment": "Comment",
+    "optional": "optional",
+    "sending": "Sending…",
+    "failed": "Could not send. Check the connection and try again.",
+    "contactNote": "Leave an email or a phone so we can reply."
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Tell us what you need: we will reply soon.",
+    "address": "Address",
+    "service": "Service",
+    "anyService": "Not sure yet",
+    "budget": "Budget",
+    "message": "Message",
+    "files": "Files",
+    "filesHint": "up to {{count}}",
+    "send": "Send",
+    "sent": "Thank you! The message is sent.",
+    "sentText": "We will reply soon."
+  },
+  "account": {
+    "login": "Sign in",
+    "register": "Sign up",
+    "loginTitle": "Sign in",
+    "registerTitle": "Create an account",
+    "resetTitle": "Reset the password",
+    "loginSend": "Sign in",
+    "registerSend": "Create the account",
+    "resetSend": "Send the link",
+    "password": "Password",
+    "forgot": "Forgot the password?",
+    "resetSent": "If the account exists, a link is on its way. Check your email.",
+    "hello": "Hello, {{name}}",
+    "logout": "Sign out",
+    "panel": "Team panel",
+    "panelText": "Orders, tasks, products and statistics",
+    "orders": "My orders",
+    "noOrders": "No orders yet.",
+    "statuses": {
+      "new": "New",
+      "in_progress": "In progress",
+      "done": "Done",
+      "rejected": "Rejected"
+    },
+    "profile": "Profile",
+    "city": "City",
+    "postcode": "Postcode",
+    "save": "Save",
+    "saved": "Saved",
+    "passwordTitle": "Password",
+    "oldPassword": "Current password",
+    "newPassword": "New password",
+    "changePassword": "Change the password",
+    "passwordChanged": "The password is changed.",
+    "newPasswordTitle": "A new password",
+    "setPassword": "Save the password",
+    "resetFailed": "The link is out of date. Request a new one."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address may have changed or never existed.",
+    "home": "To the home page"
+  }
+}

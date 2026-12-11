@@ -1,0 +1,9 @@
+Django>=5.2,<5.3
+djangorestframework>=3.16,<3.17
+django-storages[s3]>=1.14,<2
+psycopg[binary]>=3.2,<4
+Pillow>=11
+python-dotenv>=1.0
+whitenoise>=6.7
+gunicorn>=23
+maxminddb>=2.6,<3
